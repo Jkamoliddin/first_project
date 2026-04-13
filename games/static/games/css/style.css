@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  display: block;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #333;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+h1 a {
+  color: #fff;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  position: relative;
+}
+
+nav ul li {
+  padding-top: 12px;
+  display: inline;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 25px;
+  transition: 0.4s;
+}
+
+nav ul li a:hover {
+  color: #bdbdbd;
+}
+
+.header-btn {
+  display: flex;
+  gap: 20px;
+}
+
+/* slider */
+
+.slider-container {
+  position: relative;
+  width: 200px;
+}
+
+.slider-container input[type="range"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  /* чтобы не блокировать второй ползунок */
+}
+
+.slider-container input[type="range"]::-webkit-slider-thumb {
+  pointer-events: all;
+  /* только сам ползунок активен */
+}
+
+.minValue-maxValue-setting {
+  padding-top: 20px;
+}
+
+/* games-card */
+
+.games-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.game-card {
+  width: 250px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  background-color: #fff;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+}
+
+.game-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.game-info {
+  padding: 10px;
+}
+
+.game-title {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.game-genre,
+.game-rating {
+  font-size: 0.9em;
+  color: #555;
+  margin: 5px 0;
+}
+
+.game-description {
+  font-size: 0.85em;
+  color: #333;
+}
+
+
+/* Новости */
+
+.news-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 10px;
+}
+
+.main-news {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-news img {
+  width: 50%;
+  object-fit: cover;
+}
+
+.main-news-text {
+  padding: 20px;
+}
+
+.main-news-text h1 {
+  margin: 0;
+  font-size: 1.8em;
+  color: #333;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.news-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+}
+
+.news-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.news-card h4 {
+  padding: 10px;
+  margin: 0;
+}
+
+.news-card p {
+  padding: 0 10px 10px;
+  color: #555;
+  font-size: 0.9em;
+}
+
+.news-card a{
+  display: block;
+  padding: 0 10px 10px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* news-details */
+
+.news-details {
+  max-width: 800px;
+  height: auto;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.news-detail img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.news-detail h2 {
+  margin: 0 0 20px;
+  font-size: 1.8em;
+  color: #333;
+}
+
+.news-detail p {
+  font-size: 2em;
+  color: #555;
+  line-height: 1.6;
+}

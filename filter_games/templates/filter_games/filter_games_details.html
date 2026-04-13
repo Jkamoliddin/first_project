@@ -1,0 +1,50 @@
+{% extends 'filter_games/filter_games.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'filter_games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  {% for game in games %}
+    <div class="detail-container">
+      <div class="game-detail-card">
+        <div class="game-detail-image">
+          {% if game.image %}
+            <img src="{{ game.image.url }}" alt="{{ game.name }}" />
+          {% else %}
+            <img src="{{ game.image.url }} " alt="{{ game.name }}" class="game-image" />
+          {% endif %}
+        </div>
+        <div class="game-detail-info">
+          <h2 class="game-title">{{ game.name }}</h2>
+          <p>
+            <strong>Жанр:</strong> {{ game.genre }}
+          </p>
+          <p>
+            <strong>Рейтинг:</strong> {{ game.rated }}
+          </p>
+          {% for game_detail in game_details %}
+            <p>
+              <strong>Разработчик:</strong> {{ game_detail.developer }}
+            </p>
+            <p>
+              <strong>Издатель:</strong> {{ game_detail.publisher }}
+            </p>
+            <p>
+              <strong>Платформы:</strong> {{ game_detail.platforms }}
+            </p>
+          {% endfor %}
+          <p>
+            <strong>Описание:</strong> {{ game.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}
+
+{% block filter_games_js %}
+  <script src="{% static 'filter_games/js/app.js' %}"></script>
+{% endblock %}

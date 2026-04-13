@@ -1,0 +1,20 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+<link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  
+  <div class="add-about-game-container">
+    <h1>Добавить информацию об игре</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Добавить</button>
+    </form>
+
+{% block block_js %}
+<script src="{% static 'games/js/app.js' %}"></script>
+{% endblock %}

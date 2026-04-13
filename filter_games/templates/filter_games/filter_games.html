@@ -1,0 +1,56 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'filter_games/css/style.css' %}" />
+{% endblock %}
+
+{% block filter %}
+  <div class="filter-menu">
+    <form method="get">
+      <h3>Жанр</h3>
+      <select name="genre">
+        <option value="">Все</option>
+        {% for genre in genres %}
+          <option value="{{ genre.id }}">{{ genre.genre }}</option>
+        {% endfor %}
+      </select>
+
+      <h3>Рейтинг</h3>
+      <div class="slider-container">
+        <input type="range" name="min_rating" min="0" max="10" step="0.1" value="{{ request.GET.min_rating|default:2 }}" id="minRange" />
+        <input type="range" name="max_rating" min="0" max="10" step="0.1" value="{{ request.GET.max_rating|default:6 }}" id="maxRange" />
+        <div class="slider-track"></div>
+      </div>
+      <p class="minValue-maxValue-setting">
+        От: <span id="minValue">{{ request.GET.min_rating|default:2 }}</span> До: <span id="maxValue">{{ request.GET.max_rating|default:6 }}</span>
+      </p>
+      <button class="btn btn-primary" type="submit">Фильтровать</button>
+    </form>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div class="games-container">
+    {% for game in games %}
+      <div class="game-card">
+        <img src="{{ game.image.url }}" alt="{{ game.name }}" class="game-image" />
+        <div class="game-info">
+          <h3 class="game-title">{{ game.name }}</h3>
+          <p class="game-genre">Жанр: {{ game.genre.genre }}</p>
+          <p class="game-rating">Рейтинг: {{ game.rated }}</p>
+          <p class="game-description">{{ game.description|truncatewords:20 }}</p>
+          <a href="{% url 'game_details' game.id %}" class="btn btn-info">Подробнее</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Нет игр</p>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block filter_games_js %}
+  <script src="{% static 'games/js/app.js' %}"></script>
+  <script src="{% static 'filter_games/js/app.js' %}"></script>
+{% endblock %}

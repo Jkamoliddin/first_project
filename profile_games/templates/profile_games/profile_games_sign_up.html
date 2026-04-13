@@ -1,0 +1,29 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'profile_games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="login-container">
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="register-login">
+        <input name="username" placeholder="Логин" type="text" id="username" required />
+        <span class="highlight"></span>
+        <span class="bar"></span>
+      </div>
+      <div class="register-password">
+        <input name="password" placeholder="Пароль" type="password" />
+        <span class="highlight"></span>
+        <span class="bar"></span>
+      </div>
+      <button type="submit" class="btn btn-success btn-lg" style="width: 230px; margin-top: 50px;">Войти</button>
+    </form>
+    {% if form.errors %}
+      <p style="color:red;">Неверный логин или пароль</p>
+    {% endif %}
+  </div>
+{% endblock %}

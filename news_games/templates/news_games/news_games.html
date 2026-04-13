@@ -1,0 +1,46 @@
+{% extends 'games/layout.html' %}
+
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  
+  {% comment %} 
+  {% for news_item in news %}
+    <div class="news-item">
+      <h2>{{ news_item.name_game }} - {{ news_item.title }}</h2>
+      <p>{{ news_item.content }}</p>
+      <p>
+        <em>Опубликовано: {{ news_item.published_at }}</em>
+      </p>
+    </div>
+  {% endfor %} {% endcomment %}
+  <div class="news-container">
+    <div class="main-news">
+      <div class="main-news-text">
+        <h1>Новости о играх в Трусове</h1>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      {% for news in news %}
+        <div class="news-card">
+          <img src="{{ news.image.url }}" alt="" />
+          <h4>{{ news.name_game }} - {{ news.title }}</h4>
+          <p>{{ news.content }}</p>
+          <p>
+            <em>Опубликовано: {{ news.published_at }}</em>
+          </p>
+          <a href="{% url 'news_details' news.id %}">Читать далее</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block block_js %}
+  <script src="{% static 'games/js/app.js' %}"></script>
+{% endblock %}

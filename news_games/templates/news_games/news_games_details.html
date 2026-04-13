@@ -1,0 +1,27 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="news-details">
+    {% for news in news_item %}
+      <h1 style="font-size: 40px; text-align: center;">{{ news.name_game }} - {{ news.title }}</h1>
+      {% for detail in news_details %}
+        <div class="news-detail">
+          <img src="{{ detail.image.url }}" alt="" />
+          <p>{{ detail.content }}</p>
+          <p>
+            <em>Опубликовано: {{ news.published_at }}</em>
+          </p>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block block_js %}
+  <script src="{% static 'games/js/app.js' %}"></script>
+{% endblock %}

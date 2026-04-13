@@ -1,0 +1,109 @@
+/* filter_games */
+
+.filter {
+  position: relative;
+}
+
+.filter-btn {
+  cursor: pointer;
+  padding: 10px;
+  color: white;
+}
+
+.filter-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  color: black;
+  padding: 15px;
+  width: auto;
+  border: 1px solid #ccc;
+}
+
+.filter:hover .filter-menu {
+  display: block;
+}
+
+.filter-section {
+  margin-bottom: 10px;
+}
+
+.filter-section a {
+  display: block;
+  text-decoration: none;
+  color: black;
+  margin: 5px 0;
+  font-size: 19px;
+}
+
+.filter-section a:hover {
+  color: red;
+}
+
+.filter-menu {
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.main-text {
+  text-align: left;
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+}
+
+input[type=range] {
+  width: 200px;
+}
+
+select,
+button {
+  padding: 5px;
+  margin-top: 5px;
+}
+
+/* game_detail */
+
+.detail-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.game-detail-card {
+  display: flex;
+  flex-direction: row;
+  width: 800px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.game-detail-image img {
+  width: 300px;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-detail-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-detail-info h2 {
+  margin: 0;
+  font-size: 1.8em;
+  color: #333;
+}
+
+.game-detail-info p {
+  font-size: 1em;
+  color: #555;
+}
+
+.game-detail-info strong {
+  color: #222;
+}
