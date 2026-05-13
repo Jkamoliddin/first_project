@@ -1,0 +1,99 @@
+* {
+    margin: auto;
+    padding: auto;
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .col-sm-4 {
+        max-width: 100%;
+        flex: auto;
+    }
+
+    .authfy-panel-left,
+    .authfy-panel-right {
+        float: left;
+    }
+
+}
+
+.col-sm-7 {
+    margin-left: 100px;
+    height: 350px;
+}
+
+@media (min-width: 320px) and (max-width: 375px) {
+
+    body {
+        background-size: cover;
+    }
+}
+
+.profile_games_container {
+    margin-top: 100px;
+}
+
+body,
+html {
+    background-color: #f0f2f5;
+    background-image: url("https://1.bp.blogspot.com/-fd1WXKk-TAc/XyqfngP4PiI/AAAAAAAAVMw/umQz3tkxtg43uPIy8W5og6gAkpCfjaTvACLcBGAsYHQ/w1563-h1563/bg-snell.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 100%;
+    height: 100vh;
+    text-rendering: optimizeLegibility;
+}
+
+.dust-paarticle {
+    position: absolute;
+    width: 100%;
+}
+
+.login-container {
+    margin-top: 150px;
+    padding: 30px;
+    width: 300px;
+    height: 300px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    position: relative;
+}
+
+.register-container {
+    margin-top: 100px;
+    padding: 30px;
+    width: 300px;
+    height: 430px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    position: relative;
+}
+
+.register-email input {
+    font-size: 18px;
+    padding: 10px 10px 10px 5px;
+    display: block;
+    width: 230px;
+    border: none;
+    border-bottom: 1px solid #757575;
+    margin-top: 20px;
+}
+
+.register-login input {
+    font-size: 18px;
+    padding: 10px 10px 10px 5px;
+    display: block;
+    width: 230px;
+    border: none;
+    border-bottom: 1px solid #757575;
+    margin-top: 20px;
+}
+
+.register-password input {
+    font-size: 18px;
+    padding: 10px 10px 10px 5px;
+    display: block;
+    width: 230px;
+    border: none;
+    border-bottom: 1px solid #757575;
+    margin-top: 20px;
+}
