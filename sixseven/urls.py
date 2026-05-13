@@ -23,7 +23,7 @@ from debug_toolbar.toolbar import debug_toolbar_urls
 import debug_toolbar
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('megakamol/', admin.site.urls),
     path('', include('games.urls')),
     path('filter_games/', include('filter_games.urls')),
     path('news_games/', include('news_games.urls')),
