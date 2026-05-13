@@ -1,0 +1,62 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'profile_user/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <form action="" method="POST">
+    {% csrf_token %}
+    <div class="page">
+      <div class="profile-wrapper">
+        <div class="container">
+          <div class="header">
+            <div class="profile-info">
+              <img src="https://i.pravatar.cc/150" class="avatar" />
+              <div class="profile-text">
+                <h2>{{ profile.user }}</h2>
+                <p>@{{ profile.user.username }}</p>
+                <p>{{ profile.user.email }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Личная информация</h3>
+            <div class="grid">
+              <div class="field">
+                <label>Имя</label>
+                <input type="text" name="first_name" value="{{ profile.user.first_name }}" id="first_name" readonly />
+              </div>
+              <div class="field">
+                <label>Фамилия</label>
+                <input type="text" name="last_name" value="{{ profile.user.last_name }}" id="last_name" readonly />
+              </div>
+              <div class="field">
+                <label>Отчество</label>
+                <input type="text" name="middle_name" value="{{ profile.middle_name }}" id="middle_name" readonly />
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Почта</h3>
+            <div class="email-box">{{ profile.user.email }}</div>
+          </div>
+
+          <button type="button" class="edit-btn" id="editBtn">Изменить</button>
+
+          <div class="actions" id="actions" style="display:none;">
+            <button class="btn btn-success" type="submit">Подтвердить</button>
+            <button class="btn btn-danger" type="button" id="cancelBtn">Отмена</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+{% endblock %}
+{% block filter_games_js %}
+  <script src="{% static 'profile_user/js/app.js' %}"></script>
+{% endblock %}

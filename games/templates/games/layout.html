@@ -38,7 +38,7 @@
       </nav>
       <div class="header-btn">
         {% if user.is_authenticated %}
-          <span style="font-size: 30px;">{{ user.username }}</span>
+          <a class="profile_user" href="{% url 'profile_user' %}">{{ user.username }}</a>
           <a class="btn btn-success btn-lg" href="{% url 'logout' %}">Выйти</a>
         {% else %}
           <a class="btn btn-success btn-lg" href="{% url 'register' %}">Регистрация</a>

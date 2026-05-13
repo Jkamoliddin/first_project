@@ -1,0 +1,29 @@
+{% extends 'games/layout.html' %}
+{% load static %}
+
+{% block block_css %}
+  <link rel="stylesheet" href="{% static 'games/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'profile_games/css/style.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="register-container">
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="register-password">
+        <input type="text" name="first_name" placeholder="Имя" required />
+      </div>
+      <div class="register-password">
+        <input type="text" name="last_name" placeholder="Фамилия" required />
+      </div>
+      <div class="register-password">
+        <input type="text" name="middle_name" placeholder="Отчество (необязательно)" />
+      </div>
+
+      <button class="btn btn-success btn-lg" type="submit" style="width: 230px; margin-top: 117.5px;">Зарегистрироваться</button>
+      {% if form.errors %}
+        <p style="color:red;">Неверно введена регистрация</p>
+      {% endif %}
+    </form>
+  </div>
+{% endblock %}

@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils import timezone
-
+from django.contrib.auth.models import User
 
 class Game(models.Model):
     name = models.CharField(max_length=100)
@@ -28,26 +28,39 @@ class Genre(models.Model):
         verbose_name_plural = "Жанры"
     
 class Review(models.Model):
-    name = models.ForeignKey(Game, on_delete=models.CASCADE, null=True)
-    review_text = models.TextField()
-    rating = models.IntegerField()
-    created_at = models.DateTimeField(default=timezone.now) # во сколько был создан отзыв, по умолчанию - текущее время
-
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, related_name='reviews', null=True, blank=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    text_reviews = models.TextField()
+    rating_reviews = models.FloatField(default=0)
+    
     def __str__(self):
-        return f"Отзыв на {self.name} - Рейтинг: {self.rating}"
+        return f"Отзыв игры {self.game}"
     
     class Meta:
-        verbose_name = "Отзыв"
-        verbose_name_plural = "Отзывы"
+        verbose_name = "Отзыв игры"
+        verbose_name_plural = "Отзывы игр"
+ 
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    middle_name = models.CharField(max_length=255, blank=True, null=True)
+    avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
+    bio = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"Профиль пользователя {self.user}"
     
+    class Meta:
+        verbose_name = "Профиль пользователя"
+        verbose_name_plural = "Профили пользователей"
+
 class GameDetail(models.Model): 
-    name = models.ForeignKey(Game, on_delete=models.CASCADE, null=True)
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, null=True)
     developer = models.CharField(max_length=100)
     publisher = models.CharField(max_length=100)
     platforms = models.CharField(max_length=200)
 
     def __str__(self):
-        return f"Детали игры {self.name}"
+        return f"Детали игры {self.game}"
     
     class Meta:
         verbose_name = "Деталь игры"
@@ -78,3 +91,8 @@ class NewsDetail(models.Model):
     class Meta:
         verbose_name = "Деталь новости"
         verbose_name_plural = "Детали новостей"
+        
+class Like(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    review = models.ForeignKey(Review, on_delete=models.CASCADE, null=True, blank=True)
+    liked_at = models.DateTimeField(default=timezone.now)

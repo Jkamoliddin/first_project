@@ -29,11 +29,8 @@ urlpatterns = [
     path('news_games/', include('news_games.urls')),
     path('accounts/', include('django.contrib.auth.urls')),
     path('profile_games/', include('profile_games.urls')),
+    path('profile/', include('profile_user.urls')),
 ] + debug_toolbar_urls()
 
 if settings.DEBUG:
-    urlpatterns += [
-        path('__debug__/', include(debug_toolbar.urls)),
-    ]
-if settings.DEBUG: 
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

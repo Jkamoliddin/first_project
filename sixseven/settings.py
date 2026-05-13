@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'filter_games',
     'news_games',
     'profile_games',
+    'profile_user',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

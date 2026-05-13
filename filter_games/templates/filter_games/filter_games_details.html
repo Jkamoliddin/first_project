@@ -7,44 +7,102 @@
 {% endblock %}
 
 {% block content %}
-  {% for game in games %}
-    <div class="detail-container">
-      <div class="game-detail-card">
-        <div class="game-detail-image">
-          {% if game.image %}
-            <img src="{{ game.image.url }}" alt="{{ game.name }}" />
-          {% else %}
-            <img src="{{ game.image.url }} " alt="{{ game.name }}" class="game-image" />
-          {% endif %}
-        </div>
-        <div class="game-detail-info">
-          <h2 class="game-title">{{ game.name }}</h2>
+  <div class="detail-container">
+    <div class="game-detail-card">
+      <div class="game-detail-image">
+        {% if game.image %}
+          <img src="{{ game.image.url }}" alt="{{ game.name }}" />
+        {% else %}
+          <img src="{{ game.image.url }} " alt="{{ game.name }}" class="game-image" />
+        {% endif %}
+      </div>
+      <div class="game-detail-info">
+        <h2 class="game-title">{{ game.name }}</h2>
+        <p>
+          <strong>Жанр:</strong> {{ game.genre }}
+        </p>
+        <p>
+          <strong>Рейтинг:</strong> {{ game.rated }}
+        </p>
+        {% for game_details in game_detail %}
           <p>
-            <strong>Жанр:</strong> {{ game.genre }}
+            <strong>Разработчик:</strong> {{ game_details.developer }}
           </p>
           <p>
-            <strong>Рейтинг:</strong> {{ game.rated }}
+            <strong>Издатель:</strong> {{ game_details.publisher }}
           </p>
-          {% for game_detail in game_details %}
-            <p>
-              <strong>Разработчик:</strong> {{ game_detail.developer }}
-            </p>
-            <p>
-              <strong>Издатель:</strong> {{ game_detail.publisher }}
-            </p>
-            <p>
-              <strong>Платформы:</strong> {{ game_detail.platforms }}
-            </p>
-          {% endfor %}
           <p>
-            <strong>Описание:</strong> {{ game.description }}
+            <strong>Платформы:</strong> {{ game_details.platforms }}
           </p>
-        </div>
+        {% endfor %}
+        <p>
+          <strong>Описание:</strong> {{ game.description }}
+        </p>
       </div>
     </div>
-  {% endfor %}
+  </div>
+  <div class="main-reviews-container">
+    <div class="none">
+      {% if request.user.is_authenticated %}
+        <div class="review-form">
+          <form method="post">
+            {% csrf_token %}
+            <h3>Оставить отзыв</h3>
+            <textarea name="text_reviews" placeholder="Напиши своё мнение об игре..." required></textarea>
+            <div class="rating-box">
+              <label>Рейтинг:</label>
+              <input type="range" name="rating_reviews" min="0" max="10" step="0.1" value="5" oninput="updateRating(this.value)" />
+              <span id="ratingValue">5</span>/ 10
+            </div>
+            <button type="submit">Отправить</button>
+          </form>
+        </div>
+        <div class="reviews-container">
+          {% if reviews %}
+            <div class="reviews-container">
+              {% for review in reviews %}
+                <div class="glass-review" data-id="{{ review.id }}">
+                  <div class="review-header">
+                    <span>{{ review.user.username }}</span>
+                    <span>⭐ {{ review.rating_reviews|floatformat:1 }}</span>
+                  </div>
+
+                  <div class="review-text">{{ review.text_reviews }}</div>
+                  <button class="like-btn" data-id="{{ review.id }}">❤️ <span class="like-count">{{ review.like_set.count }}</span> Лайк</button>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p>Пока нет отзывов</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
 {% endblock %}
 
 {% block filter_games_js %}
+  <script>
+    document.querySelectorAll('.like-btn').forEach((btn) => {
+      btn.addEventListener('click', async function () {
+        const reviewId = this.dataset.id
+    
+        const response = await fetch(`/filter_games/${reviewId}/like/`, {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+          }
+        })
+    
+        const data = await response.json()
+    
+        this.querySelector('.like-count').innerText = data.likes_count
+      })
+    })
+    
+    function updateRating(val) {
+      document.getElementById('ratingValue').innerText = val
+    }
+  </script>
   <script src="{% static 'filter_games/js/app.js' %}"></script>
 {% endblock %}
